@@ -43,6 +43,11 @@ resource "aws_instance" "devops_ec2" {
   vpc_security_group_ids      = [aws_security_group.ec2_sg.id]
   key_name                    = aws_key_pair.generated_key.key_name
 
+  root_block_device {
+    volume_size = 30
+    volume_type = "gp3"
+  }
+
   tags = {
     Name = "DevOps-EC2"
   }
