@@ -12,6 +12,14 @@ resource "aws_security_group" "ec2_sg" {
     description = "Allow HTTP access from anywhere"
   }
 
+  ingress {
+    from_port   = 8080
+    to_port     = 8080
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+    description = "Allow HTTP 8080 access from anywhere"
+  }
+
   # SSH access from anywhere
   ingress {
     from_port   = 22
