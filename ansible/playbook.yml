@@ -1,0 +1,12 @@
+---
+- name: Update and Upgrade all packages
+  hosts: all
+  become: yes
+  tasks:
+    - name: Run apt update
+      ansible.builtin.apt:
+        update_cache: yes
+        
+    - name: Run apt upgrade
+      ansible.builtin.apt:
+        upgrade: dist
